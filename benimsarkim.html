@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehmet ❤️ Ceren</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2e63}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:url('IMG_7845.jpg') center/cover no-repeat fixed;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+h1{
+  text-align:center;
+  margin-top:80px;
+  font-family:'Great Vibes',cursive;
+  font-size:3.2rem;
+  text-shadow:0 4px 12px rgba(0,0,0,.6);
+}
+
+/* TARİH */
+.date{
+  position:fixed;
+  bottom:12px;
+  left:12px;
+  font-size:1.4rem;
+  font-weight:600;
+  color:var(--pink);
+  background:rgba(0,0,0,.35);
+  padding:6px 14px;
+  border-radius:14px;
+  text-shadow:0 2px 10px rgba(0,0,0,.8);
+}
+
+/* BUTONLAR */
+#musicBtn,#galleryBtn{
+  position:fixed;
+  background:var(--pink);
+  border:none;
+  border-radius:14px;
+  padding:12px 18px;
+  color:#fff;
+  cursor:pointer;
+}
+#musicBtn{top:20px;right:20px}
+#galleryBtn{bottom:20px;right:20px}
+
+#letterToggle{
+  position:fixed;
+  top:20px;
+  left:20px;
+  font-size:2.2rem;
+  cursor:pointer;
+}
+
+/* VİNYET */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);
+}
+
+/* KALP YAĞMURU */
+.floating-heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  animation:heartFloat 7s linear forwards;
+  pointer-events:none;
+}
+@keyframes heartFloat{
+  from{transform:translateY(0);opacity:.9}
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* MEKTUP */
+#letterCard{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(6px);
+  align-items:center;
+  justify-content:center;
+}
+.letter-inner{
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(12px);
+  padding:26px;
+  border-radius:22px;
+  max-width:520px;
+  width:90%;
+  text-align:center;
+}
+.letter-inner h2{
+  font-family:'Great Vibes',cursive;
+}
+.letter-inner textarea{
+  width:100%;
+  min-height:140px;
+  border-radius:14px;
+  border:none;
+  padding:14px;
+  resize:none;
+}
+#closeLetter{background:none;border:none;color:#fff;cursor:pointer}
+
+
+/* GALERİ İPTAL EDİLDİ */
+
+</style>
+</head>
+<body>
+
+<h1>Mehmet ❤️ Ceren</h1>
+<div class="date">27.07.2025</div>
+
+<button id="musicBtn">🎵 Müzik Çal</button>
+<audio id="music" src="benimsarkim.mp3"></audio>
+
+<div id="letterToggle">💌</div>
+
+<div id="letterCard">
+  <div class="letter-inner">
+    <button id="closeLetter">✖</button>
+    <h2>Sana Bir Not</h2>
+    <textarea readonly>Gözlerin gönlüme en yakın liman; ben o limanın tek yolcusuyum.
+İyi ki hayatımdasın hep benimle kal seni çok seviyorum</textarea>
+  </div>
+</div>
+
+<!-- Galeri iptal edildi -->
+
+<script>
+/* MÜZİK */
+const music=document.getElementById('music');
+const musicBtn=document.getElementById('musicBtn');
+let playing=false;
+musicBtn.onclick=async()=>{
+  try{if(!playing){await music.play();musicBtn.textContent='⏸️ Durdur'}
+  else{music.pause();musicBtn.textContent='🎵 Müzik Çal'}playing=!playing}
+  catch{alert('Tarayıcı müziği engelledi')}
+}
+
+/* MEKTUP */
+const letterToggle=document.getElementById('letterToggle');
+const letterCard=document.getElementById('letterCard');
+const closeLetter=document.getElementById('closeLetter');
+const PASSWORD='2707';
+letterToggle.onclick=()=>{const p=prompt('Şifreyi gir');if(p===PASSWORD)letterCard.style.display='flex'}
+closeLetter.onclick=()=>letterCard.style.display='none'
+
+
+/* GALERİ İPTAL EDİLDİ */
+
+/* KALP YAĞMURU */
+setInterval(()=>{const h=document.createElement('div');h.className='floating-heart';h.textContent=['❤️','💗','💖'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';document.body.appendChild(h);setTimeout(()=>h.remove(),7000)},650)
+
+/* === GALERİ DÜZELTME (BİREBİR) === */
+function update(){
+  const viewport = document.querySelector('.gallery-viewport');
+  if(!viewport) return;
+  const w = viewport.clientWidth;
+  track.style.transform = `translateX(${-index * w}px)`;
+  counter.textContent = `${index + 1} / ${track.children.length}`;
+}
+</script>
+</body>
+</html>
